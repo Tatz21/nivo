@@ -19,7 +19,7 @@ export default function HowItWorksSection() {
     <section className="py-20 relative z-10 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Editorial Header (no eyebrow pill) */}
+        {/* Editorial Header */}
         <ScrollReveal>
           <div className="max-w-3xl space-y-4 mb-14 text-left">
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-zinc-950 dark:text-white tracking-[-0.025em] leading-[1.08] text-balance">
@@ -35,9 +35,8 @@ export default function HowItWorksSection() {
           </div>
         </ScrollReveal>
 
-        {/* Connected Pipeline of 4 3D Liquid Glass Boxes */}
+        {/* Connected Pipeline of 4 Distinct Box Geometries */}
         <div className="relative">
-          {/* Subtle Connecting Glass Rail (Desktop) */}
           <div
             aria-hidden="true"
             className="hidden lg:block absolute top-1/2 left-8 right-8 h-px bg-gradient-to-r from-transparent via-red-600/35 to-transparent -translate-y-8 pointer-events-none z-0"
@@ -45,13 +44,17 @@ export default function HowItWorksSection() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
 
-            {/* STEP 1 */}
+            {/* STEP 1: Arched Capsule Top */}
             <ScrollReveal delay={40}>
-              <LiquidGlassBox tone="crystal" padded className="h-full flex flex-col justify-between">
+              <LiquidGlassBox
+                tone="crystal"
+                padded
+                className="h-full flex flex-col justify-between !rounded-t-[36px] !rounded-b-xl"
+              >
                 <div className="flex flex-col justify-between h-full">
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
-                      <div className="w-11 h-11 rounded-2xl bg-red-600/10 text-red-600 dark:text-red-400 flex items-center justify-center border border-red-500/20">
+                      <div className="w-11 h-11 rounded-full bg-red-600/10 text-red-600 dark:text-red-400 flex items-center justify-center border border-red-500/20">
                         <ClipboardCheck className="w-5 h-5" />
                       </div>
                       <span className="inline-flex items-center gap-1 text-[11px] font-mono font-medium px-2.5 py-1 rounded-full bg-black/[0.04] dark:bg-white/[0.06] text-zinc-700 dark:text-zinc-300 border border-black/[0.06] dark:border-white/10">
@@ -83,13 +86,17 @@ export default function HowItWorksSection() {
               </LiquidGlassBox>
             </ScrollReveal>
 
-            {/* STEP 2 */}
+            {/* STEP 2: Sharp Architectural Crimson Slab */}
             <ScrollReveal delay={80}>
-              <LiquidGlassBox tone="crimson" padded className="h-full flex flex-col justify-between lg:-translate-y-2">
+              <LiquidGlassBox
+                tone="crimson"
+                padded
+                className="h-full flex flex-col justify-between lg:-translate-y-2 !rounded-xl"
+              >
                 <div className="flex flex-col justify-between h-full">
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
-                      <div className="w-11 h-11 rounded-2xl bg-red-600 text-white flex items-center justify-center shadow-sm">
+                      <div className="w-11 h-11 rounded-xl bg-red-600 text-white flex items-center justify-center shadow-sm">
                         <UserCheck className="w-5 h-5" />
                       </div>
                       <span className="text-[11px] font-semibold text-red-600 dark:text-red-400">
@@ -120,16 +127,20 @@ export default function HowItWorksSection() {
               </LiquidGlassBox>
             </ScrollReveal>
 
-            {/* STEP 3 */}
+            {/* STEP 3: Diagonal Chamfered Box */}
             <ScrollReveal delay={120}>
-              <LiquidGlassBox tone="crystal" padded className="h-full flex flex-col justify-between">
+              <LiquidGlassBox
+                tone="crystal"
+                padded
+                className="h-full flex flex-col justify-between !rounded-tl-[32px] !rounded-br-[32px] !rounded-tr-lg !rounded-bl-lg"
+              >
                 <div className="flex flex-col justify-between h-full">
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
-                      <div className="w-11 h-11 rounded-2xl bg-red-600/10 text-red-600 dark:text-red-400 flex items-center justify-center border border-red-500/20">
+                      <div className="w-11 h-11 rounded-lg bg-red-600/10 text-red-600 dark:text-red-400 flex items-center justify-center border border-red-500/20">
                         <Cpu className="w-5 h-5" />
                       </div>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-full bg-black/[0.04] dark:bg-white/[0.06] text-zinc-700 dark:text-zinc-300 border border-black/[0.06] dark:border-white/10">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-md bg-black/[0.04] dark:bg-white/[0.06] text-zinc-700 dark:text-zinc-300 border border-black/[0.06] dark:border-white/10">
                         <Zap className="w-3 h-3 text-amber-500" />
                         <span>Live Dialogue</span>
                       </span>
@@ -158,16 +169,20 @@ export default function HowItWorksSection() {
               </LiquidGlassBox>
             </ScrollReveal>
 
-            {/* STEP 4 */}
+            {/* STEP 4: Obsidian Milestone Plaque */}
             <ScrollReveal delay={160}>
-              <LiquidGlassBox tone="obsidian" padded className="h-full flex flex-col justify-between lg:-translate-y-2 text-white">
+              <LiquidGlassBox
+                tone="obsidian"
+                padded
+                className="h-full flex flex-col justify-between lg:-translate-y-2 text-white !rounded-2xl"
+              >
                 <div className="flex flex-col justify-between h-full">
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
-                      <div className="w-11 h-11 rounded-2xl bg-white/10 text-red-400 flex items-center justify-center border border-white/15">
+                      <div className="w-11 h-11 rounded-xl bg-white/10 text-red-400 flex items-center justify-center border border-white/15">
                         <LineChart className="w-5 h-5" />
                       </div>
-                      <span className="text-[11px] font-mono text-emerald-400 bg-emerald-500/15 px-2.5 py-1 rounded-full border border-emerald-500/25">
+                      <span className="text-[11px] font-mono text-emerald-400 bg-emerald-500/15 px-2.5 py-1 rounded-md border border-emerald-500/25">
                         Monthly Report
                       </span>
                     </div>

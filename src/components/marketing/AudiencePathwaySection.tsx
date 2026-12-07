@@ -19,7 +19,7 @@ export default function AudiencePathwaySection() {
     <section className="py-20 relative z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Editorial Section Header (no eyebrow pill) */}
+        {/* Editorial Section Header */}
         <ScrollReveal>
           <div className="max-w-3xl space-y-4 mb-14 text-left">
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-zinc-950 dark:text-white tracking-[-0.025em] leading-[1.08] text-balance">
@@ -35,19 +35,28 @@ export default function AudiencePathwaySection() {
           </div>
         </ScrollReveal>
 
-        {/* 3 Sculpted 3D Liquid Glass Pathway Boxes */}
+        {/* 3 Distinctly Shaped 3D Liquid Glass Pathway Boxes */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
 
-          {/* BOX 1: ONE-TO-ONE STUDENT TUTORING */}
+          {/* BOX 1: ACADEMIC DOSSIER (Asymmetric Notebook Silhouette) */}
           <ScrollReveal delay={40}>
-            <LiquidGlassBox tone="crystal" padded className="h-full flex flex-col justify-between">
+            <LiquidGlassBox
+              tone="crystal"
+              className="h-full flex flex-col justify-between !rounded-tl-md !rounded-tr-[32px] !rounded-br-[32px] !rounded-bl-[32px] p-6 sm:p-8"
+            >
               <div className="flex flex-col justify-between h-full">
                 <div className="space-y-5">
-                  <div className="flex items-center justify-between">
-                    <div className="w-12 h-12 rounded-2xl bg-red-600/10 text-red-600 dark:text-red-400 flex items-center justify-center border border-red-500/20">
-                      <GraduationCap className="w-6 h-6" />
+                  {/* Top Dossier Index Strip */}
+                  <div className="flex items-center justify-between pb-3 border-b border-black/[0.07] dark:border-white/10">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-9 h-9 rounded-lg bg-red-600/12 text-red-600 dark:text-red-400 flex items-center justify-center border border-red-500/20">
+                        <GraduationCap className="w-5 h-5" />
+                      </div>
+                      <span className="text-xs font-bold tracking-wide uppercase text-zinc-800 dark:text-zinc-200">
+                        Academic Dossier
+                      </span>
                     </div>
-                    <span className="text-xs font-semibold text-red-600 dark:text-red-400 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20">
+                    <span className="text-[11px] font-semibold text-red-600 dark:text-red-400">
                       1-on-1 Teaching
                     </span>
                   </div>
@@ -65,7 +74,7 @@ export default function AudiencePathwaySection() {
                     {['Pure Math', 'Mechanics', 'Physics', 'Organic Chem', 'Computer Science'].map((tag) => (
                       <span
                         key={tag}
-                        className="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-black/[0.04] dark:bg-white/[0.06] text-zinc-800 dark:text-zinc-200 border border-black/[0.06] dark:border-white/10"
+                        className="text-[11px] font-medium px-2.5 py-1 rounded-md bg-black/[0.04] dark:bg-white/[0.06] text-zinc-800 dark:text-zinc-200 border border-black/[0.06] dark:border-white/10"
                       >
                         {tag}
                       </span>
@@ -103,21 +112,25 @@ export default function AudiencePathwaySection() {
             </LiquidGlassBox>
           </ScrollReveal>
 
-          {/* BOX 2: MODERN SOFTWARE & AI SYSTEMS (OBSIDIAN LIQUID GLASS) */}
+          {/* BOX 2: ENGINEER WORKSPACE (Crisp Technical IDE Frame) */}
           <ScrollReveal delay={100}>
-            <LiquidGlassBox tone="obsidian" padded className="h-full flex flex-col justify-between text-left">
+            <LiquidGlassBox
+              tone="obsidian"
+              className="h-full flex flex-col justify-between text-left !rounded-xl p-6 sm:p-7"
+            >
               <div className="flex flex-col justify-between h-full">
                 <div className="space-y-5">
+                  {/* IDE Window Bar */}
                   <div className="flex items-center justify-between pb-3 border-b border-white/10">
                     <div className="flex items-center gap-2">
-                      <Terminal className="w-4 h-4 text-red-400" />
-                      <span className="text-xs font-semibold text-zinc-300">
-                        Engineering Cohorts
+                      <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
+                      <span className="ml-1.5 text-[11px] font-mono text-zinc-400">
+                        ai-systems.ts
                       </span>
                     </div>
-                    <span className="text-[11px] font-mono text-zinc-400">
-                      ai-systems
-                    </span>
+                    <Terminal className="w-4 h-4 text-red-400" />
                   </div>
 
                   <div>
@@ -130,7 +143,7 @@ export default function AudiencePathwaySection() {
                   </div>
 
                   {/* Real PR Diff Snippet */}
-                  <div className="p-3.5 rounded-xl bg-black/50 border border-white/10 font-mono text-[11px] space-y-1 text-zinc-300">
+                  <div className="p-3.5 rounded-lg bg-black/60 border border-white/10 font-mono text-[11px] space-y-1 text-zinc-300">
                     <div className="text-zinc-500 text-[10px]">Mentor PR review · vector-search.ts</div>
                     <div className="text-red-400 line-through text-[10px]">{'- const results = await db.query(rawVector);'}</div>
                     <div className="text-emerald-400 font-semibold text-[10px]">{'+ const results = await vectorIndex.query({ topK: 5, minScore: 0.88 });'}</div>
@@ -138,7 +151,7 @@ export default function AudiencePathwaySection() {
 
                   <div className="flex flex-wrap gap-1.5">
                     {['Next.js', 'Python', 'Rust', 'PostgreSQL', 'Vector Search', 'Redis'].map((tech) => (
-                      <span key={tech} className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white/[0.06] text-zinc-200 border border-white/10">
+                      <span key={tech} className="text-[11px] font-mono px-2 py-0.5 rounded bg-white/[0.06] text-zinc-200 border border-white/10">
                         {tech}
                       </span>
                     ))}
@@ -165,7 +178,7 @@ export default function AudiencePathwaySection() {
                 <div className="pt-7">
                   <Link
                     href="/professional-courses"
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-semibold text-white bg-red-600 hover:bg-red-700 transition-all shadow-md"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-lg text-xs font-semibold text-white bg-red-600 hover:bg-red-700 transition-all shadow-md"
                   >
                     <span>View Cohort Syllabus</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -175,14 +188,17 @@ export default function AudiencePathwaySection() {
             </LiquidGlassBox>
           </ScrollReveal>
 
-          {/* BOX 3: VERIFIED FACULTY STAFFING & AUDITS */}
+          {/* BOX 3: INSTITUTIONAL PASSPORT (Chamfered Crimson-tinted Ledger) */}
           <ScrollReveal delay={160}>
-            <LiquidGlassBox tone="crystal" padded className="h-full flex flex-col justify-between text-left">
+            <LiquidGlassBox
+              tone="crimson"
+              className="h-full flex flex-col justify-between text-left !rounded-tl-[32px] !rounded-tr-md !rounded-br-[32px] !rounded-bl-md p-6 sm:p-8"
+            >
               <div className="flex flex-col justify-between h-full">
                 <div className="space-y-5">
                   <div className="flex items-start justify-between">
-                    <div className="w-12 h-12 rounded-2xl bg-black/[0.05] dark:bg-white/[0.08] text-red-600 dark:text-red-400 flex items-center justify-center border border-black/[0.08] dark:border-white/10">
-                      <Users className="w-6 h-6" />
+                    <div className="w-11 h-11 rounded-full bg-red-600 text-white flex items-center justify-center shadow-sm">
+                      <Users className="w-5 h-5" />
                     </div>
                     <div className="text-right">
                       <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20 inline-flex items-center gap-1">
@@ -204,25 +220,23 @@ export default function AudiencePathwaySection() {
                     </p>
                   </div>
 
-                  {/* Audit Scorecard */}
-                  <div className="p-3.5 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/[0.06] dark:border-white/10 space-y-2 text-xs">
-                    <div className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 flex items-center justify-between">
+                  {/* Recessed Audit Ledger */}
+                  <div className="rounded-xl bg-black/[0.04] dark:bg-black/35 border border-black/[0.08] dark:border-white/10 divide-y divide-black/[0.06] dark:divide-white/10 text-[11px]">
+                    <div className="px-3.5 py-2 flex items-center justify-between font-semibold text-zinc-600 dark:text-zinc-400">
                       <span>Audit Scorecard</span>
-                      <span className="text-red-600 dark:text-red-400 font-mono font-bold">Top 2% Pass</span>
+                      <span className="text-red-600 dark:text-red-400 font-mono">Top 2% Pass</span>
                     </div>
-                    <div className="space-y-1.5 text-[11px]">
-                      <div className="flex items-center justify-between text-zinc-800 dark:text-zinc-200">
-                        <span>Live 45-Min Teaching Demo</span>
-                        <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">9.8 / 10</span>
-                      </div>
-                      <div className="flex items-center justify-between text-zinc-800 dark:text-zinc-200">
-                        <span>Subject Competency Exam</span>
-                        <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">Passed</span>
-                      </div>
-                      <div className="flex items-center justify-between text-zinc-800 dark:text-zinc-200">
-                        <span>Degree &amp; Reference Audit</span>
-                        <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">Verified</span>
-                      </div>
+                    <div className="px-3.5 py-2 flex items-center justify-between text-zinc-800 dark:text-zinc-200">
+                      <span>Live 45-Min Teaching Demo</span>
+                      <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">9.8 / 10</span>
+                    </div>
+                    <div className="px-3.5 py-2 flex items-center justify-between text-zinc-800 dark:text-zinc-200">
+                      <span>Subject Competency Exam</span>
+                      <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">Passed</span>
+                    </div>
+                    <div className="px-3.5 py-2 flex items-center justify-between text-zinc-800 dark:text-zinc-200">
+                      <span>Degree &amp; Reference Audit</span>
+                      <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">Verified</span>
                     </div>
                   </div>
 

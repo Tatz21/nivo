@@ -16,11 +16,15 @@ export default function ConsultationBanner() {
       <section className="py-16 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
-            <LiquidGlassBox tone="crimson" tiltStrength={2.5} className="p-8 sm:p-12 lg:p-14">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
 
-                {/* Left: Direct Human Headline & Reassurance */}
-                <div className="lg:col-span-8 space-y-5 text-left">
+              {/* Left Slab: Crystal Liquid Glass Narrative */}
+              <LiquidGlassBox
+                tone="crimson"
+                tiltStrength={2}
+                className="lg:col-span-8 p-8 sm:p-10 lg:p-12 !rounded-2xl text-left flex flex-col justify-center"
+              >
+                <div className="space-y-5">
                   <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-zinc-950 dark:text-white tracking-[-0.025em] leading-[1.12] text-balance">
                     Speak Directly With an Academic Coordinator.{' '}
                     <span className="block text-red-600 dark:text-red-500">
@@ -47,9 +51,15 @@ export default function ConsultationBanner() {
                     </div>
                   </div>
                 </div>
+              </LiquidGlassBox>
 
-                {/* Right: Actions */}
-                <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3.5 justify-center">
+              {/* Right Dock: Obsidian Liquid Glass Action Dock */}
+              <LiquidGlassBox
+                tone="obsidian"
+                tiltStrength={3}
+                className="lg:col-span-4 p-8 sm:p-10 !rounded-2xl flex flex-col justify-center"
+              >
+                <div className="flex flex-col gap-3.5 justify-center">
                   <MagneticButton>
                     <button
                       type="button"
@@ -64,19 +74,19 @@ export default function ConsultationBanner() {
 
                   <Link
                     href="/contact"
-                    className="brand-secondary-btn !py-3.5 !px-6 !text-sm !rounded-xl w-full inline-flex items-center justify-center gap-2 text-center"
+                    className="w-full py-3.5 px-6 text-sm rounded-xl inline-flex items-center justify-center gap-2 text-center font-semibold text-white bg-white/10 hover:bg-white/15 border border-white/15 transition-all"
                   >
-                    <Send className="w-4 h-4 text-red-600 dark:text-red-400" />
+                    <Send className="w-4 h-4 text-red-400" />
                     <span>Send Written Enquiry</span>
                   </Link>
 
-                  <p className="text-[11px] text-zinc-500 dark:text-zinc-400 text-center font-mono pt-1">
+                  <p className="text-[11px] text-zinc-400 text-center font-mono pt-1">
                     Operating continuously since 2020
                   </p>
                 </div>
+              </LiquidGlassBox>
 
-              </div>
-            </LiquidGlassBox>
+            </div>
           </ScrollReveal>
         </div>
       </section>

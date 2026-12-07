@@ -107,9 +107,9 @@ export default function OurPartnersSection() {
       <section id="partners" className="py-20 relative z-10 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          {/* Editorial Header (no eyebrow pill) */}
+          {/* Editorial Header */}
           <ScrollReveal>
-            <div className="max-w-3xl space-y-4 mb-12 text-left">
+            <div className="max-w-3xl space-y-4 mb-10 text-left">
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-zinc-950 dark:text-white tracking-[-0.025em] leading-[1.08] text-balance">
                 Our Partners &amp;{' '}
                 <span className="text-red-600 dark:text-red-500">
@@ -123,64 +123,62 @@ export default function OurPartnersSection() {
             </div>
           </ScrollReveal>
 
-          {/* Unified Architectural Proof Bar (1 Liquid Glass Slab, 4 Hairline Columns) */}
+          {/* Open Typographic Proof Strip (No Box Wrapper — Hairline Dividers Only) */}
           <ScrollReveal delay={60}>
-            <LiquidGlassBox tone="crystal" tiltStrength={2.5} className="mb-10">
-              <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-black/[0.07] dark:divide-white/10">
-                <div className="p-6 text-left">
-                  <div className="text-2xl sm:text-3xl font-extrabold font-mono text-zinc-950 dark:text-white">
-                    50+
-                  </div>
-                  <div className="text-xs font-bold text-zinc-900 dark:text-white mt-1">
-                    Partner Campuses
-                  </div>
-                  <div className="text-[11px] text-zinc-600 dark:text-zinc-400 mt-0.5">
-                    Schools &amp; academies across India and abroad
-                  </div>
+            <div className="mb-12 border-y border-black/10 dark:border-white/10 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-black/10 dark:divide-white/10">
+              <div className="py-6 pr-6 text-left">
+                <div className="text-3xl sm:text-4xl font-extrabold font-mono text-zinc-950 dark:text-white">
+                  50+
                 </div>
-
-                <div className="p-6 text-left">
-                  <div className="text-2xl sm:text-3xl font-extrabold font-mono text-red-600 dark:text-red-400">
-                    48 Hrs
-                  </div>
-                  <div className="text-xs font-bold text-zinc-900 dark:text-white mt-1">
-                    Faculty Matching
-                  </div>
-                  <div className="text-[11px] text-zinc-600 dark:text-zinc-400 mt-0.5">
-                    Turnaround for pre-vetted demo profiles
-                  </div>
+                <div className="text-xs font-bold text-zinc-900 dark:text-white mt-1">
+                  Partner Campuses
                 </div>
-
-                <div className="p-6 text-left">
-                  <div className="text-2xl sm:text-3xl font-extrabold font-mono text-zinc-950 dark:text-white">
-                    Top 2%
-                  </div>
-                  <div className="text-xs font-bold text-zinc-900 dark:text-white mt-1">
-                    Vetting Standard
-                  </div>
-                  <div className="text-[11px] text-zinc-600 dark:text-zinc-400 mt-0.5">
-                    45-minute live teaching demo pass rate
-                  </div>
-                </div>
-
-                <div className="p-6 text-left">
-                  <div className="text-2xl sm:text-3xl font-extrabold font-mono text-zinc-950 dark:text-white">
-                    100%
-                  </div>
-                  <div className="text-xs font-bold text-zinc-900 dark:text-white mt-1">
-                    SLA Accountability
-                  </div>
-                  <div className="text-[11px] text-zinc-600 dark:text-zinc-400 mt-0.5">
-                    Replacement guarantees on formal contracts
-                  </div>
+                <div className="text-[11px] text-zinc-600 dark:text-zinc-400 mt-0.5">
+                  Schools &amp; academies across India and abroad
                 </div>
               </div>
-            </LiquidGlassBox>
+
+              <div className="py-6 lg:px-6 text-left">
+                <div className="text-3xl sm:text-4xl font-extrabold font-mono text-red-600 dark:text-red-400">
+                  48 Hrs
+                </div>
+                <div className="text-xs font-bold text-zinc-900 dark:text-white mt-1">
+                  Faculty Matching
+                </div>
+                <div className="text-[11px] text-zinc-600 dark:text-zinc-400 mt-0.5">
+                  Turnaround for pre-vetted demo profiles
+                </div>
+              </div>
+
+              <div className="py-6 pr-6 lg:px-6 text-left">
+                <div className="text-3xl sm:text-4xl font-extrabold font-mono text-zinc-950 dark:text-white">
+                  Top 2%
+                </div>
+                <div className="text-xs font-bold text-zinc-900 dark:text-white mt-1">
+                  Vetting Standard
+                </div>
+                <div className="text-[11px] text-zinc-600 dark:text-zinc-400 mt-0.5">
+                  45-minute live teaching demo pass rate
+                </div>
+              </div>
+
+              <div className="py-6 lg:pl-6 text-left">
+                <div className="text-3xl sm:text-4xl font-extrabold font-mono text-zinc-950 dark:text-white">
+                  100%
+                </div>
+                <div className="text-xs font-bold text-zinc-900 dark:text-white mt-1">
+                  SLA Accountability
+                </div>
+                <div className="text-[11px] text-zinc-600 dark:text-zinc-400 mt-0.5">
+                  Replacement guarantees on formal contracts
+                </div>
+              </div>
+            </div>
           </ScrollReveal>
 
           {/* Category Filter Pills */}
           <ScrollReveal delay={90}>
-            <div className="flex items-center gap-2 mb-8 overflow-x-auto no-scrollbar py-1 px-4 -mx-4 sm:mx-0 sm:px-0 scroll-smooth">
+            <div className="flex items-center gap-2 mb-7 overflow-x-auto no-scrollbar py-1 px-4 -mx-4 sm:mx-0 sm:px-0 scroll-smooth">
               {[
                 { id: 'all', label: 'All Partners' },
                 { id: 'schools', label: 'International Schools & Academies' },
@@ -203,42 +201,39 @@ export default function OurPartnersSection() {
             </div>
           </ScrollReveal>
 
-          {/* Partner Showcase in 3D Liquid Glass Boxes */}
+          {/* Partner Directory: Compact 2-Column Glass Ledger Rows */}
           <ScrollReveal delay={120}>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
               {filteredPartners.map((partner) => (
                 <LiquidGlassBox
                   key={partner.name}
                   tone="crystal"
-                  tiltStrength={5}
-                  className="p-6 text-left flex flex-col justify-between"
+                  tiltStrength={2.5}
+                  className="!rounded-xl p-4 sm:px-5 sm:py-4 text-left"
                 >
-                  <div className="flex flex-col justify-between h-full">
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between gap-2 text-xs">
-                        <span className="text-[11px] font-semibold text-red-600 dark:text-red-400">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div className="space-y-1 min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <h3 className="text-sm font-bold text-zinc-950 dark:text-white truncate">
+                          {partner.name}
+                        </h3>
+                        <span className="text-[10px] font-semibold text-red-600 dark:text-red-400">
                           {partner.type}
                         </span>
-                        <span className="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono shrink-0">
-                          {partner.location}
-                        </span>
                       </div>
-
-                      <h3 className="text-base font-bold text-zinc-950 dark:text-white leading-snug">
-                        {partner.name}
-                      </h3>
-
-                      <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                      <p className="text-xs text-zinc-600 dark:text-zinc-400 truncate">
                         {partner.relationship}
                       </p>
                     </div>
 
-                    <div className="pt-4 mt-4 border-t border-black/[0.06] dark:border-white/10 flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400">
-                      <span className="inline-flex items-center gap-1.5 font-medium text-emerald-600 dark:text-emerald-400">
+                    <div className="flex sm:flex-col items-center sm:items-end justify-between gap-1 shrink-0 text-[11px]">
+                      <span className="inline-flex items-center gap-1 font-medium text-emerald-600 dark:text-emerald-400">
                         <CheckCircle2 className="w-3.5 h-3.5" />
-                        <span>Verified Partner</span>
+                        <span>Verified</span>
                       </span>
-                      <span>Since 2020</span>
+                      <span className="text-zinc-500 dark:text-zinc-400 font-mono text-[10px]">
+                        {partner.location}
+                      </span>
                     </div>
                   </div>
                 </LiquidGlassBox>
@@ -246,9 +241,13 @@ export default function OurPartnersSection() {
             </div>
           </ScrollReveal>
 
-          {/* Institutional Quote Slab */}
+          {/* Editorial Pull-Quote Slab (Asymmetric Corners) */}
           <ScrollReveal delay={160}>
-            <LiquidGlassBox tone="crimson" tiltStrength={2.5} className="mt-10 p-8 sm:p-10 text-left">
+            <LiquidGlassBox
+              tone="crimson"
+              tiltStrength={2.5}
+              className="mt-10 p-8 sm:p-10 text-left !rounded-tr-[40px] !rounded-bl-[40px] !rounded-tl-xl !rounded-br-xl"
+            >
               <div className="max-w-3xl space-y-4">
                 <blockquote className="text-base sm:text-lg font-medium text-zinc-950 dark:text-white leading-relaxed">
                   &ldquo;Nivó transformed how we recruit science and mathematics faculty. Every teacher candidate arrived with a pre-recorded demonstration trial and verified credentials, cutting our hiring cycle in half and elevating our classroom quality.&rdquo;

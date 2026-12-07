@@ -273,7 +273,7 @@ const ServiceCard = ({ service, index }: { service: Service; index: number }) =>
         tone="crystal"
         tiltStrength={4.5}
         padded
-        className="min-h-[400px] h-full flex flex-col justify-between text-left"
+        className="min-h-[400px] h-full flex flex-col justify-between text-left !rounded-tl-[32px] !rounded-br-[32px] !rounded-tr-lg !rounded-bl-lg"
       >
         <div className="flex flex-col justify-between h-full">
           {/* Card Header: Icon & Tag */}
