@@ -123,8 +123,7 @@ export default function VantaNetBackground({
 }: VantaNetProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const vantaEffectRef = useRef<any>(null);
-  const { isDark } = useTheme();
-  const [isLoaded, setIsLoaded] = useState(false);
+  const { isDark, mounted } = useTheme();
 
   // Nivó Brand Theme Colors:
   // Dark mode: Deep Obsidian #09090B with Crimson Red #DC2626 particles & network
@@ -135,13 +134,18 @@ export default function VantaNetBackground({
   const activeBg = customBgColor !== undefined ? customBgColor : defaultBg;
   const activeColor = customColor !== undefined ? customColor : defaultColor;
 
+  const activeBgRef = useRef(activeBg);
+  const activeColorRef = useRef(activeColor);
+  activeBgRef.current = activeBg;
+  activeColorRef.current = activeColor;
+
   useEffect(() => {
+    if (!mounted) return;
     let isCancelled = false;
 
     ensureVantaNetLoaded()
       .then((ready) => {
         if (!ready || isCancelled) return;
-        setIsLoaded(true);
 
         const targetEl = customSelector
           ? document.querySelector(customSelector)
@@ -163,8 +167,8 @@ export default function VantaNetBackground({
             maxDistance,
             spacing,
             showDots,
-            color: activeColor,
-            backgroundColor: activeBg,
+            color: activeColorRef.current,
+            backgroundColor: activeBgRef.current,
             backgroundAlpha,
           });
         } catch (err) {
@@ -185,6 +189,7 @@ export default function VantaNetBackground({
       }
     };
   }, [
+    mounted,
     customSelector,
     mouseControls,
     touchControls,
@@ -197,6 +202,7 @@ export default function VantaNetBackground({
     maxDistance,
     spacing,
     showDots,
+    backgroundAlpha,
   ]);
 
   // Update colors when theme switches without destroying scene
@@ -240,7 +246,7 @@ export default function VantaNetBackground({
     <div
       ref={containerRef}
       id={customSelector ? customSelector.replace(/^#/, '') : 'nivo-vanta-net'}
-      className={`relative w-full h-full overflow-hidden ${className}`}
+      className={`relative w-full h-full overflow-hidden bg-[#FAFAFA] dark:bg-[#09090B] transition-colors duration-200 ${className}`}
       style={style}
     >
       {children}

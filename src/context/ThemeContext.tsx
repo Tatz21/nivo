@@ -9,59 +9,62 @@ interface ThemeContextType {
   toggleTheme: () => void;
   setTheme: (theme: Theme) => void;
   isDark: boolean;
+  mounted: boolean;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 const STORAGE_KEY = 'nivo-theme';
 
+function applyThemeToDom(t: Theme) {
+  if (typeof document === 'undefined') return;
+  const root = document.documentElement;
+  if (t === 'dark') {
+    root.classList.add('dark');
+    root.classList.remove('light');
+    root.setAttribute('data-theme', 'dark');
+  } else {
+    root.classList.remove('dark');
+    root.classList.add('light');
+    root.setAttribute('data-theme', 'light');
+  }
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>('dark');
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // Determine initial theme on mount
     try {
       const storedTheme = localStorage.getItem(STORAGE_KEY) as Theme | null;
-      if (storedTheme === 'dark' || storedTheme === 'light') {
-        setThemeState(storedTheme);
-        applyTheme(storedTheme);
-      } else {
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const initialTheme: Theme = prefersDark ? 'dark' : 'dark'; // Nivó default is dark
-        setThemeState(initialTheme);
-        applyTheme(initialTheme);
-      }
+      const resolved: Theme =
+        storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : 'dark';
+      setThemeState(resolved);
+      applyThemeToDom(resolved);
     } catch {
-      applyTheme('dark');
+      setThemeState('dark');
+      applyThemeToDom('dark');
     }
     setMounted(true);
   }, []);
 
-  const applyTheme = (t: Theme) => {
-    const root = document.documentElement;
-    if (t === 'dark') {
-      root.classList.add('dark');
-      root.classList.remove('light');
-      root.setAttribute('data-theme', 'dark');
-    } else {
-      root.classList.remove('dark');
-      root.classList.add('light');
-      root.setAttribute('data-theme', 'light');
-    }
-  };
-
   const setTheme = (t: Theme) => {
     setThemeState(t);
-    applyTheme(t);
+    applyThemeToDom(t);
     try {
       localStorage.setItem(STORAGE_KEY, t);
     } catch {}
   };
 
   const toggleTheme = () => {
-    const nextTheme = theme === 'dark' ? 'light' : 'dark';
-    setTheme(nextTheme);
+    setThemeState((prev) => {
+      const nextTheme: Theme = prev === 'dark' ? 'light' : 'dark';
+      applyThemeToDom(nextTheme);
+      try {
+        localStorage.setItem(STORAGE_KEY, nextTheme);
+      } catch {}
+      return nextTheme;
+    });
   };
 
   return (
@@ -70,7 +73,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         theme,
         toggleTheme,
         setTheme,
-        isDark: theme === 'dark'
+        isDark: theme === 'dark',
+        mounted,
       }}
     >
       {children}
@@ -81,12 +85,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 export function useTheme() {
   const context = useContext(ThemeContext);
   if (!context) {
-    // Return fallback for SSR / non-provider contexts to prevent throwing
     return {
       theme: 'dark' as Theme,
       toggleTheme: () => {},
       setTheme: () => {},
-      isDark: true
+      isDark: true,
+      mounted: false,
     };
   }
   return context;
