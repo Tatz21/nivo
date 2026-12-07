@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, CheckCircle2, GraduationCap, Briefcase, Users, FileText, Send } from 'lucide-react';
 import { EDUCATION_SERVICES } from '@/lib/data/services';
 import { PROFESSIONAL_COURSES } from '@/lib/data/courses';
@@ -15,6 +15,16 @@ export default function EnquiryModal({ isOpen, onClose, defaultTab = 'education'
   const [tab, setTab] = useState<'education' | 'course' | 'staffing' | 'candidate'>(defaultTab);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
 
   // Form states
   const [eduData, setEduData] = useState({ name: '', email: '', phone: '', educationLevel: 'primary', subjectOrArea: '', deliveryMode: 'online', notes: '' });
@@ -27,6 +37,7 @@ export default function EnquiryModal({ isOpen, onClose, defaultTab = 'education'
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setErrorMessage(null);
 
     try {
       let endpoint = '/api/enquiries';
@@ -53,11 +64,13 @@ export default function EnquiryModal({ isOpen, onClose, defaultTab = 'education'
       if (res.ok) {
         setSubmitted(true);
       } else {
-        // Fallback simulate success for client preview if offline
-        setSubmitted(true);
+        const data = await res.json().catch(() => null);
+        setErrorMessage(
+          data?.error || 'Please verify all required fields and try again.'
+        );
       }
     } catch {
-      setSubmitted(true);
+      setErrorMessage('Network error while sending your enquiry. Please try again or email contact@nivo.education.');
     } finally {
       setLoading(false);
     }
@@ -107,10 +120,18 @@ export default function EnquiryModal({ isOpen, onClose, defaultTab = 'education'
         ) : (
           <div>
             <div className="mb-6">
-              <span className="text-xs uppercase tracking-widest text-red-600 dark:text-red-400 font-semibold">Connect with Nivó</span>
-              <h2 className="text-2xl font-bold text-zinc-950 dark:text-white mt-1">Direct Consultation & Enquiries</h2>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Select your service area to connect with our dedicated team.</p>
+              <h2 className="font-display text-2xl font-bold text-zinc-950 dark:text-white">Direct Consultation &amp; Enquiries</h2>
+              <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1">Select your service area to connect with our dedicated team.</p>
             </div>
+
+            {errorMessage && (
+              <div
+                role="alert"
+                className="mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-700 dark:text-red-300 font-medium"
+              >
+                {errorMessage}
+              </div>
+            )}
 
             {/* Tab Selectors */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-6 p-1 bg-zinc-100 dark:bg-black/60 rounded-xl border border-black/5 dark:border-white/5">

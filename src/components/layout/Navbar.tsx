@@ -232,11 +232,6 @@ export default function Navbar() {
                   <span className="flex items-center gap-1.5">
                     {link.name}
                   </span>
-                  {link.highlight && (
-                    <span className="absolute -top-1.5 -right-1 px-1.5 py-0.5 text-[9px] font-bold bg-red-600 text-white rounded-full">
-                      App
-                    </span>
-                  )}
                 </Link>
               );
             })}

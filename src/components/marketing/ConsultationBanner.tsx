@@ -2,10 +2,11 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Send, PhoneCall, Calendar, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Send, PhoneCall, CheckCircle2, ArrowRight } from 'lucide-react';
 import EnquiryModal from '@/components/forms/EnquiryModal';
 import MagneticButton from '@/components/motion/MagneticButton';
 import ScrollReveal from '@/components/motion/ScrollReveal';
+import LiquidGlassBox from '@/components/ui/LiquidGlassBox';
 
 export default function ConsultationBanner() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -15,31 +16,23 @@ export default function ConsultationBanner() {
       <section className="py-16 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
-            <div className="relative rounded-3xl p-6 sm:p-12 lg:p-14 overflow-hidden card-surface border border-zinc-200 dark:border-white/10 shadow-2xl">
-              
-              {/* Crimson Accent Background Glow */}
-              <div className="absolute top-0 right-0 w-80 h-80 bg-red-600/10 dark:bg-red-600/15 rounded-full blur-3xl pointer-events-none" />
-              <div className="absolute bottom-0 left-0 w-80 h-80 bg-red-600/5 dark:bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
+            <LiquidGlassBox tone="crimson" tiltStrength={2.5} className="p-8 sm:p-12 lg:p-14">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
-              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                
                 {/* Left: Direct Human Headline & Reassurance */}
-                <div className="lg:col-span-8 space-y-4 text-left">
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/40 text-xs text-red-600 dark:text-red-400 font-semibold uppercase tracking-wider">
-                    <Calendar className="w-3.5 h-3.5" />
-                    <span>Free 1-on-1 Student Diagnostic Consultation</span>
-                  </div>
-
-                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-zinc-950 dark:text-white tracking-tight leading-tight">
-                    Speak Directly With an Academic Coordinator. <br />
-                    <span className="text-red-600 dark:text-red-500">No Sales Pressure. Real Guidance.</span>
+                <div className="lg:col-span-8 space-y-5 text-left">
+                  <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-zinc-950 dark:text-white tracking-[-0.025em] leading-[1.12] text-balance">
+                    Speak Directly With an Academic Coordinator.{' '}
+                    <span className="block text-red-600 dark:text-red-500">
+                      No Sales Pressure. Real Guidance.
+                    </span>
                   </h2>
 
-                  <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 max-w-2xl font-normal leading-relaxed">
-                    Have questions about school syllabus requirements, one-to-one tutor pairing, or technical cohorts? We offer a free 15-minute diagnostic consultation to understand your student&apos;s learning goals and match them with the right educator.
+                  <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 max-w-2xl font-normal leading-relaxed">
+                    Have questions about school syllabus requirements, one-to-one tutor pairing, or technical cohorts? Book a free 15-minute diagnostic consultation to understand your student&apos;s goals and match them with the right educator.
                   </p>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs text-zinc-700 dark:text-zinc-300">
+                  <div className="flex flex-wrap gap-x-6 gap-y-2 pt-1 text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 font-medium">
                     <div className="flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0" />
                       <span>Dedicated 1:1 educator matching</span>
@@ -59,8 +52,9 @@ export default function ConsultationBanner() {
                 <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3.5 justify-center">
                   <MagneticButton>
                     <button
+                      type="button"
                       onClick={() => setModalOpen(true)}
-                      className="brand-primary-btn !py-3.5 !px-6 !text-sm w-full inline-flex items-center justify-center gap-2.5 shadow-md cursor-pointer"
+                      className="brand-primary-btn !py-3.5 !px-6 !text-sm !rounded-xl w-full inline-flex items-center justify-center gap-2.5 shadow-md cursor-pointer"
                     >
                       <PhoneCall className="w-4 h-4" />
                       <span>Book Diagnostic Call</span>
@@ -70,20 +64,19 @@ export default function ConsultationBanner() {
 
                   <Link
                     href="/contact"
-                    className="brand-secondary-btn !py-3.5 !px-6 !text-sm w-full inline-flex items-center justify-center gap-2 text-center"
+                    className="brand-secondary-btn !py-3.5 !px-6 !text-sm !rounded-xl w-full inline-flex items-center justify-center gap-2 text-center"
                   >
                     <Send className="w-4 h-4 text-red-600 dark:text-red-400" />
                     <span>Send Written Enquiry</span>
                   </Link>
 
-                  <p className="text-[11px] text-zinc-500 text-center font-mono pt-1">
+                  <p className="text-[11px] text-zinc-500 dark:text-zinc-400 text-center font-mono pt-1">
                     Operating continuously since 2020
                   </p>
                 </div>
 
               </div>
-
-            </div>
+            </LiquidGlassBox>
           </ScrollReveal>
         </div>
       </section>
@@ -92,4 +85,3 @@ export default function ConsultationBanner() {
     </>
   );
 }
-

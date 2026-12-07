@@ -1,9 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
+    --font-display: 'Bricolage Grotesque', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-manrope: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     --brand-black: #09090B;
     --brand-red: #DC2626;
     --brand-red-hover: #B91C1C;
@@ -13,6 +17,7 @@
 
   html {
     color-scheme: light dark;
+    overflow-x: clip;
   }
 
   html.dark {
@@ -28,9 +33,17 @@
     color: #FAFAFA;
     font-family: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     overflow-x: hidden;
-    selection-background-color: #DC2626;
-    selection-color: #FFFFFF;
+    caret-color: #DC2626;
     transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display), var(--font-manrope), sans-serif;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
   }
 
   html.light body {
@@ -42,22 +55,189 @@
     background: #DC2626;
     color: #FFFFFF;
   }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #DC2626;
+    outline-offset: 2px;
+  }
 }
 
 /* Card Surface Utility */
 .card-surface,
 .glass-panel {
-  background-color: #FFFFFF;
-  border: 1px solid #E4E4E7;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  background-color: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid rgba(9, 9, 11, 0.08);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+    0 12px 32px -8px rgba(9, 9, 11, 0.08),
+    0 2px 6px -1px rgba(9, 9, 11, 0.04);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .dark .card-surface,
 .dark .glass-panel {
-  background-color: rgba(18, 18, 22, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+  background-color: rgba(15, 15, 19, 0.72);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    0 20px 44px -12px rgba(0, 0, 0, 0.65);
+}
+
+/* =========================================================
+   3D Liquid Glass Box System
+   ========================================================= */
+.liquid-glass-3d {
+  --lg-rx: 0deg;
+  --lg-ry: 0deg;
+  --lg-gx: 50%;
+  --lg-gy: 20%;
+  --lg-active: 0;
+  transform-style: preserve-3d;
+  transform: perspective(1100px) rotateX(var(--lg-rx)) rotateY(var(--lg-ry));
+  will-change: transform;
+  transition: box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
+}
+
+.liquid-glass-crystal {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(250, 250, 252, 0.68) 55%,
+    rgba(244, 244, 246, 0.62) 100%
+  );
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  border: 1px solid rgba(9, 9, 11, 0.09);
+  box-shadow:
+    inset 1px 1px 0 0 rgba(255, 255, 255, 0.95),
+    inset -1px -1px 0 0 rgba(9, 9, 11, 0.04),
+    0 24px 48px -14px rgba(9, 9, 11, 0.11),
+    0 6px 16px -4px rgba(9, 9, 11, 0.05);
+}
+
+.dark .liquid-glass-crystal {
+  background: linear-gradient(
+    145deg,
+    rgba(28, 28, 34, 0.72) 0%,
+    rgba(14, 14, 18, 0.66) 55%,
+    rgba(9, 9, 12, 0.78) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 1px 1px 0 0 rgba(255, 255, 255, 0.2),
+    inset -1px -1px 0 0 rgba(255, 255, 255, 0.04),
+    0 28px 60px -15px rgba(0, 0, 0, 0.75),
+    0 8px 20px -6px rgba(0, 0, 0, 0.45);
+}
+
+.liquid-glass-obsidian {
+  background: linear-gradient(
+    145deg,
+    rgba(24, 24, 29, 0.9) 0%,
+    rgba(12, 12, 16, 0.88) 60%,
+    rgba(9, 9, 12, 0.94) 100%
+  );
+  backdrop-filter: blur(28px) saturate(175%);
+  -webkit-backdrop-filter: blur(28px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 1px 1px 0 0 rgba(255, 255, 255, 0.22),
+    inset -1px -1px 0 0 rgba(220, 38, 38, 0.12),
+    0 28px 64px -14px rgba(0, 0, 0, 0.65);
+}
+
+.liquid-glass-crimson {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(254, 242, 242, 0.74) 60%,
+    rgba(255, 255, 255, 0.72) 100%
+  );
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  box-shadow:
+    inset 1px 1px 0 0 rgba(255, 255, 255, 0.96),
+    inset -1px -1px 0 0 rgba(220, 38, 38, 0.08),
+    0 24px 48px -14px rgba(220, 38, 38, 0.14),
+    0 6px 16px -4px rgba(9, 9, 11, 0.06);
+}
+
+.dark .liquid-glass-crimson {
+  background: linear-gradient(
+    145deg,
+    rgba(36, 16, 20, 0.78) 0%,
+    rgba(16, 12, 15, 0.76) 55%,
+    rgba(12, 10, 12, 0.86) 100%
+  );
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  box-shadow:
+    inset 1px 1px 0 0 rgba(255, 255, 255, 0.2),
+    inset -1px -1px 0 0 rgba(220, 38, 38, 0.2),
+    0 28px 60px -15px rgba(0, 0, 0, 0.78),
+    0 12px 32px -10px rgba(220, 38, 38, 0.2);
+}
+
+.liquid-glass-glint {
+  opacity: calc(0.35 + var(--lg-active) * 0.65);
+  background: radial-gradient(
+    420px circle at var(--lg-gx) var(--lg-gy),
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.14) 32%,
+    transparent 68%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.dark .liquid-glass-glint,
+.liquid-glass-obsidian .liquid-glass-glint {
+  background: radial-gradient(
+    420px circle at var(--lg-gx) var(--lg-gy),
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(220, 38, 38, 0.08) 35%,
+    transparent 68%
+  );
+}
+
+.liquid-glass-rim {
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.75) 0%,
+    rgba(255, 255, 255, 0.12) 38%,
+    rgba(220, 38, 38, 0.14) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.75;
+}
+
+.dark .liquid-glass-rim,
+.liquid-glass-obsidian .liquid-glass-rim {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.05) 42%,
+    rgba(220, 38, 38, 0.32) 100%
+  );
+  opacity: 0.85;
+}
+
+.liquid-glass-content {
+  transform: translateZ(16px);
+}
+
+.liquid-glass-depth {
+  transform: translateZ(26px);
 }
 
 /* Primary Brand Button (Crimson Red) */

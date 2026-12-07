@@ -9,6 +9,7 @@ export default function ContactPage() {
   const [activeTab, setActiveTab] = useState<'education' | 'course' | 'staffing' | 'candidate' | 'general'>('education');
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   // Form states
   const [formData, setFormData] = useState({
@@ -34,6 +35,7 @@ export default function ContactPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setErrorMessage(null);
 
     try {
       let endpoint = '/api/enquiries';
@@ -90,6 +92,7 @@ export default function ContactPage() {
       } else {
         // general
         payload = {
+          type: 'general',
           name: formData.name,
           email: formData.email,
           subject: formData.subject || 'General Enquiry',
@@ -97,15 +100,23 @@ export default function ContactPage() {
         };
       }
 
-      await fetch(endpoint, {
+      const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
 
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        setErrorMessage(
+          data?.error || 'Please check your details and try again.'
+        );
+        return;
+      }
+
       setSubmitted(true);
     } catch {
-      setSubmitted(true);
+      setErrorMessage('Unable to send your enquiry right now. Please check your connection or email contact@nivo.education.');
     } finally {
       setLoading(false);
     }
@@ -116,16 +127,11 @@ export default function ContactPage() {
       
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/40 text-xs text-red-600 dark:text-red-400 font-semibold">
-          <Mail className="w-3.5 h-3.5" />
-          <span>Direct Contact & Enquiries</span>
-        </div>
-
-        <h1 className="text-4xl sm:text-5xl font-extrabold text-zinc-950 dark:text-white tracking-tight">
+        <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-zinc-950 dark:text-white tracking-[-0.025em]">
           How Can We Support You?
         </h1>
 
-        <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 max-w-xl mx-auto">
+        <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-xl mx-auto">
           Operating continuously since 2020. Connect directly with our academic coordinators, cohort instructors, or institutional recruitment panel.
         </p>
       </div>
@@ -143,8 +149,13 @@ export default function ContactPage() {
                   <Mail className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="font-semibold text-zinc-950 dark:text-white">General & Academic Enquiries</div>
-                  <div className="text-zinc-500 dark:text-zinc-400 mt-0.5">contact@nivo.education</div>
+                  <div className="font-semibold text-zinc-950 dark:text-white">General &amp; Academic Enquiries</div>
+                  <a
+                    href="mailto:contact@nivo.education"
+                    className="text-zinc-600 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 underline underline-offset-4 mt-0.5 inline-block transition-colors"
+                  >
+                    contact@nivo.education
+                  </a>
                 </div>
               </div>
 
@@ -154,7 +165,12 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <div className="font-semibold text-zinc-950 dark:text-white">Institutional Staffing Desk</div>
-                  <div className="text-zinc-500 dark:text-zinc-400 mt-0.5">staffing@nivo.education</div>
+                  <a
+                    href="mailto:staffing@nivo.education"
+                    className="text-zinc-600 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 underline underline-offset-4 mt-0.5 inline-block transition-colors"
+                  >
+                    staffing@nivo.education
+                  </a>
                 </div>
               </div>
 
@@ -164,7 +180,12 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <div className="font-semibold text-zinc-950 dark:text-white">Course Admissions</div>
-                  <div className="text-zinc-500 dark:text-zinc-400 mt-0.5">admissions@nivo.education</div>
+                  <a
+                    href="mailto:admissions@nivo.education"
+                    className="text-zinc-600 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 underline underline-offset-4 mt-0.5 inline-block transition-colors"
+                  >
+                    admissions@nivo.education
+                  </a>
                 </div>
               </div>
             </div>
@@ -204,6 +225,15 @@ export default function ContactPage() {
               </div>
             ) : (
               <div>
+                {errorMessage && (
+                  <div
+                    role="alert"
+                    className="mb-5 p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-700 dark:text-red-300 font-medium"
+                  >
+                    {errorMessage}
+                  </div>
+                )}
+
                 {/* Tab buttons */}
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-1 p-1 bg-zinc-100 dark:bg-zinc-950/80 rounded-xl border border-zinc-200 dark:border-white/10 mb-6 text-xs font-medium">
                   <button

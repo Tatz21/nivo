@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Suspense } from 'react';
 import Script from 'next/script';
-import { Manrope, Inter } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -10,18 +9,6 @@ import CustomCursor from '@/components/cursor/CustomCursor';
 import CosmicBackground from '@/components/motion/CosmicBackground';
 import ScrollAudioEngine from '@/components/audio/ScrollAudioEngine';
 import { ThemeProvider } from '@/context/ThemeContext';
-
-const manrope = Manrope({
-  subsets: ['latin'],
-  variable: '--font-manrope',
-  display: 'swap',
-});
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-});
 
 export const viewport: Viewport = {
   themeColor: [
@@ -68,6 +55,20 @@ export const metadata: Metadata = {
     siteName: 'Nivó',
     title: 'Nivó | Modern Education, Training, Recruitment & Resume Studio',
     description: 'Operating since 2020. Connecting students with dedicated 1-on-1 educators, engineering professionals with mentor cohorts, and institutions with verified faculty.',
+    images: [
+      {
+        url: '/brand/logo-dark.png',
+        width: 1200,
+        height: 630,
+        alt: 'Nivó — Learn Today, Lead Tomorrow',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Nivó | Modern Education, Training, Recruitment & Resume Studio',
+    description: 'Operating since 2020. Dedicated 1-on-1 student tutoring, mentor-led engineering cohorts, verified faculty staffing, and Resume Studio.',
+    images: ['/brand/logo-dark.png'],
   },
   robots: {
     index: true,
@@ -96,7 +97,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth" className={`${manrope.variable} ${inter.variable} dark scroll-smooth`}>
+    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth" className="dark scroll-smooth">
       <head>
         <Script
           src="/vendor/three.r134.min.js"

@@ -31,7 +31,16 @@ export default function Footer() {
 
             <div className="pt-2 flex items-center gap-2 text-xs text-zinc-500">
               <Shield className="w-3.5 h-3.5 text-red-600 dark:text-red-500" />
-              <span>Ethical Education & Privacy-First Data Practices</span>
+              <span>Ethical Education &amp; Privacy-First Data Practices</span>
+            </div>
+
+            <div className="text-xs">
+              <a
+                href="mailto:contact@nivo.education"
+                className="text-zinc-700 dark:text-zinc-300 hover:text-red-600 dark:hover:text-red-400 underline underline-offset-4 transition-colors"
+              >
+                contact@nivo.education
+              </a>
             </div>
 
             <div className="pt-1">

@@ -20,12 +20,7 @@ export default function ResourcesPage() {
       {/* Header */}
       <ScrollReveal>
         <div className="max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 text-xs text-red-600 dark:text-red-400 font-semibold uppercase tracking-wider">
-            <BookOpen className="w-3.5 h-3.5" />
-            <span>Nivó Knowledge Base</span>
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-zinc-950 dark:text-white tracking-tight leading-tight">
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-zinc-950 dark:text-white tracking-[-0.025em] leading-[1.08]">
             Practical Guides for Learners, <br />
             <span className="text-red-600 dark:text-red-500">Engineers, and School Leaders</span>
           </h1>

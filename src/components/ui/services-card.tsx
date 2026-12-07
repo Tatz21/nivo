@@ -6,6 +6,7 @@ import * as React from "react";
 import { motion, useInView } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import LiquidGlassBox from "@/components/ui/LiquidGlassBox";
 
 // Shadcn UI Carousel Imports
 import useEmblaCarousel, {
@@ -252,85 +253,65 @@ export interface Service {
   image?: string;
 }
 
-// Sub-component for individual cards (Architectural Blueprint Manifesto Style)
+// Sub-component for individual cards (3D Liquid Glass)
 const ServiceCard = ({ service, index }: { service: Service; index: number }) => {
   const cardVariants = {
-    hidden: { opacity: 0, y: 40 },
+    hidden: { opacity: 0.92, y: 16 },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
         duration: 0.45,
-        delay: index * 0.08,
+        delay: index * 0.06,
       },
     },
   };
 
   return (
-    <motion.div
-      variants={cardVariants}
-      whileHover={{ y: -6, transition: { duration: 0.2 } }}
-      className={cn(
-        "group relative flex min-h-[440px] w-full flex-col justify-between overflow-hidden rounded-3xl p-8 transition-all duration-300 text-left",
-        "bg-white dark:bg-zinc-950/85 backdrop-blur-xl border border-zinc-200 dark:border-white/10 shadow-sm hover:shadow-2xl hover:border-red-500/40 dark:hover:border-red-500/40",
-        "border-l-4 border-l-red-600"
-      )}
-    >
-      {/* Blueprint Corner Registration Crosshairs (+) */}
-      <span className="absolute top-3 left-3 text-zinc-400 dark:text-zinc-600 font-mono text-[10px] select-none pointer-events-none">+</span>
-      <span className="absolute top-3 right-3 text-zinc-400 dark:text-zinc-600 font-mono text-[10px] select-none pointer-events-none">+</span>
-      <span className="absolute bottom-3 left-3 text-zinc-400 dark:text-zinc-600 font-mono text-[10px] select-none pointer-events-none">+</span>
-      <span className="absolute bottom-3 right-3 text-zinc-400 dark:text-zinc-600 font-mono text-[10px] select-none pointer-events-none">+</span>
-
-      {/* Massive Architectural Background Watermark Number */}
-      <span className="absolute -bottom-6 -right-2 text-8xl font-mono font-extrabold text-zinc-900/[0.04] dark:text-white/[0.05] pointer-events-none select-none z-0">
-        {service.number}
-      </span>
-
-      {/* Ambient Crimson Aura on Hover */}
-      <div className="absolute -top-12 -right-12 w-44 h-44 bg-red-600/10 dark:bg-red-600/15 rounded-full blur-3xl pointer-events-none group-hover:scale-125 transition-transform duration-700" />
-
-      {/* Card Header: Index & Tag & Icon */}
-      <div className="relative z-10 flex flex-col items-start space-y-4">
-        <div className="w-full flex items-center justify-between">
-          <span className="text-xs font-mono font-bold text-red-600 dark:text-red-400 px-3 py-1 rounded-full bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50">
-            // PRINCIPLE {service.number}
-          </span>
-          {service.tag && (
-            <span className="text-[11px] font-semibold text-zinc-700 dark:text-zinc-300 px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10">
-              {service.tag}
-            </span>
-          )}
-        </div>
-
-        <div className="p-3.5 rounded-2xl bg-red-600/10 dark:bg-red-500/15 border border-red-500/20 text-red-600 dark:text-red-400 group-hover:scale-110 transition-transform duration-300">
-          <service.icon className="h-6 w-6" />
-        </div>
-      </div>
-
-      {/* Card Content & Proof Points */}
-      <div className="relative z-10 space-y-4 pt-4">
-        <div className="space-y-2">
-          <h3 className="text-lg sm:text-xl font-bold text-zinc-950 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug">
-            {service.title}
-          </h3>
-          <p className="text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 font-normal">
-            {service.description}
-          </p>
-        </div>
-
-        {/* Tangible Checkmark Commitments */}
-        {service.proofPoints && service.proofPoints.length > 0 && (
-          <div className="pt-3 border-t border-zinc-100 dark:border-white/10 space-y-2 text-xs">
-            {service.proofPoints.map((point, idx) => (
-              <div key={idx} className="flex items-start gap-2 text-zinc-700 dark:text-zinc-300">
-                <span className="w-1.5 h-1.5 rounded-full bg-red-600 mt-1.5 shrink-0" />
-                <span className="text-[11px] leading-tight font-medium">{point}</span>
-              </div>
-            ))}
+    <motion.div variants={cardVariants} className="h-full">
+      <LiquidGlassBox
+        tone="crystal"
+        tiltStrength={4.5}
+        padded
+        className="min-h-[400px] h-full flex flex-col justify-between text-left"
+      >
+        <div className="flex flex-col justify-between h-full">
+          {/* Card Header: Icon & Tag */}
+          <div className="flex items-center justify-between gap-3">
+            <div className="p-3.5 rounded-2xl bg-red-600/10 dark:bg-red-500/15 border border-red-500/20 text-red-600 dark:text-red-400">
+              <service.icon className="h-6 w-6" />
+            </div>
+            {service.tag && (
+              <span className="text-[11px] font-semibold text-zinc-700 dark:text-zinc-200 px-3 py-1 rounded-full bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.06] dark:border-white/10">
+                {service.tag}
+              </span>
+            )}
           </div>
-        )}
-      </div>
+
+          {/* Card Content & Proof Points */}
+          <div className="space-y-4 pt-6 flex-grow flex flex-col justify-between">
+            <div className="space-y-2.5">
+              <h3 className="text-lg sm:text-xl font-bold text-zinc-950 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug">
+                {service.title}
+              </h3>
+              <p className="text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 font-normal">
+                {service.description}
+              </p>
+            </div>
+
+            {service.proofPoints && service.proofPoints.length > 0 && (
+              <div className="pt-4 mt-4 border-t border-black/[0.06] dark:border-white/10 space-y-2 text-xs">
+                {service.proofPoints.map((point, idx) => (
+                  <div key={idx} className="flex items-start gap-2 text-zinc-700 dark:text-zinc-300">
+                    <span className="w-1.5 h-1.5 rounded-full bg-red-600 mt-1.5 shrink-0" />
+                    <span className="text-[11px] leading-snug font-medium">{point}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </LiquidGlassBox>
     </motion.div>
   );
 };

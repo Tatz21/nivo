@@ -123,12 +123,7 @@ export default function AboutPage() {
       {/* 1. Hero Header */}
       <ScrollReveal>
         <div className="max-w-3xl space-y-5 text-left">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-white/[0.06] border border-zinc-200 dark:border-white/10 text-xs text-zinc-700 dark:text-zinc-300 font-semibold uppercase tracking-wider">
-            <Compass className="w-3.5 h-3.5 text-red-600 dark:text-red-400" />
-            <span>Established 2020 • Bangalore & Global</span>
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-zinc-950 dark:text-white tracking-tight leading-[1.1]">
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-zinc-950 dark:text-white tracking-[-0.025em] leading-[1.08]">
             Honest Teaching. Rigorous Standards. <br />
             <span className="text-red-600 dark:text-red-500">Built From the Ground Up.</span>
           </h1>

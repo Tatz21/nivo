@@ -11,7 +11,7 @@ interface ScrollRevealProps {
 
 /**
  * Accessible ScrollReveal component
- * Respects prefers-reduced-motion; only triggers once visible
+ * Keeps content visible by default and applies a subtle exponential ease-out settle.
  */
 export default function ScrollReveal({
   children,
@@ -19,13 +19,13 @@ export default function ScrollReveal({
   delay = 0,
   direction = 'up'
 }: ScrollRevealProps) {
-  const [isVisible, setIsVisible] = useState(false);
+  const [hasSettled, setHasSettled] = useState(false);
   const domRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (isReduced) {
-      setIsVisible(true);
+      setHasSettled(true);
       return;
     }
 
@@ -33,12 +33,12 @@ export default function ScrollReveal({
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setIsVisible(true);
+            setHasSettled(true);
             if (domRef.current) observer.unobserve(domRef.current);
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+      { threshold: 0.05, rootMargin: '0px 0px -24px 0px' }
     );
 
     const current = domRef.current;
@@ -50,12 +50,12 @@ export default function ScrollReveal({
   }, []);
 
   const getTransform = () => {
-    if (isVisible) return 'none';
+    if (hasSettled) return 'none';
     switch (direction) {
-      case 'up': return 'translateY(24px)';
-      case 'down': return 'translateY(-24px)';
-      case 'left': return 'translateX(24px)';
-      case 'right': return 'translateX(-24px)';
+      case 'up': return 'translateY(14px)';
+      case 'down': return 'translateY(-14px)';
+      case 'left': return 'translateX(14px)';
+      case 'right': return 'translateX(-14px)';
       default: return 'none';
     }
   };
@@ -65,10 +65,10 @@ export default function ScrollReveal({
       ref={domRef}
       className={className}
       style={{
-        opacity: isVisible ? 1 : 0,
+        opacity: hasSettled ? 1 : 0.92,
         transform: getTransform(),
-        transition: `opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms`,
-        willChange: 'opacity, transform'
+        transition: `opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms`,
+        willChange: 'transform'
       }}
     >
       {children}
