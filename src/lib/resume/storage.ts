@@ -8,13 +8,18 @@ const STORAGE_PREFIX = 'nivo_resume_';
  * Following PRD Section 7: "Never rely on a sequential or merely random document ID as the only protection."
  */
 export function generateSecureAccessKey(): string {
-  if (typeof window !== 'undefined' && window.crypto && window.crypto.getRandomValues) {
+  if (typeof globalThis !== 'undefined' && globalThis.crypto?.getRandomValues) {
     const array = new Uint8Array(24);
-    window.crypto.getRandomValues(array);
-    const hex = Array.from(array, b => b.toString(16).padStart(2, '0')).join('');
+    globalThis.crypto.getRandomValues(array);
+    const hex = Array.from(array, (b) => b.toString(16).padStart(2, '0')).join('');
     return `nivo_sec_${hex}`;
   }
-  return `nivo_sec_${Math.random().toString(36).substring(2)}${Date.now().toString(36)}`;
+  const array = new Uint8Array(24);
+  for (let i = 0; i < array.length; i++) {
+    array[i] = Math.floor(Math.random() * 256);
+  }
+  const hex = Array.from(array, (b) => b.toString(16).padStart(2, '0')).join('');
+  return `nivo_sec_${hex}`;
 }
 
 export function generateResumeId(): string {
